@@ -5,6 +5,12 @@ investor / infrastructure decks. This is **not** a finished presentation — it 
 **template kit**: master-style layouts, reusable components, vector assets and design
 rules you duplicate and re-fill to generate new, on-brand AION presentations.
 
+> **v2.1** adds elements adapted from the *AION 21 – 300 MW Hyperscale* deck:
+> a gradient "AION" wordmark, an **isometric data-center render**, **tech corner
+> brackets**, a **hub-and-spoke advisory network**, a **donut chart**, a **risk-matrix
+> quadrant**, and an **icon-chip CapEx grid** — plus 4 new layout slides
+> (Unit Economics, CapEx Architecture, Risk Diagnostics, Ecosystem).
+
 ```
 AION_TEMPLATE_PACKAGE/
 ├── AION_Design_System_Template_v2.pptx   ← the editable template (17 slides)
@@ -15,7 +21,8 @@ AION_TEMPLATE_PACKAGE/
 │   ├── floor_grid.svg
 │   ├── wave_background.svg
 │   ├── glow_ring_logo_placeholder.svg
-│   └── neon_divider.svg
+│   ├── neon_divider.svg
+│   └── isometric_datacenter.svg
 ├── documentation/
 │   └── AION_Template_Guide.pdf            ← printable style guide
 ├── build_deck.py / aion_components.py / aion_helpers.py / make_svgs.py
@@ -60,29 +67,33 @@ If a machine lacks them, PowerPoint falls back to Oswald/Arial Narrow and Montse
 
 ## 3. Using the Master Layouts
 
-The deck ships 13 layout archetypes + 4 design-system reference slides. Each slide is
-self-contained and built from reusable shapes, so **duplicate the slide closest to your
-need** (right-click → *Duplicate Slide*) and replace placeholder text.
+The deck ships 17 layout archetypes + 4 design-system reference slides (21 total). Each
+slide is self-contained and built from reusable shapes, so **duplicate the slide closest
+to your need** (right-click → *Duplicate Slide*) and replace placeholder text.
 
 | # | Slide | When to use |
 |---|-------|-------------|
-| 01 | Cover | title slide |
+| 01 | Cover (gradient wordmark + corner brackets) | title slide |
 | 02 | Section Divider (dark) | chapter breaks |
 | 03 | KPI Dashboard | "at a glance" metrics |
 | 04 | Macro Environment (light) | market context, 3 cards + CTA |
 | 05 | Strategic Options (dark) | two comparison routes |
-| 06 | Project Case Study | image + spec table + roadmap |
+| 06 | Project Case Study (isometric render) | render + spec table + roadmap |
 | 07 | Edge Modular (light) | numbered list + vertical timeline |
 | 08 | Financial Dashboard | mini-card grids + note |
-| 09 | Investment Structure (light) | two pathway cards |
-| 10 | Strategic Partners | logo container |
-| 11 | Dark Table Layout | comparison table + side KPIs |
-| 12 | Partner Cards | logo + description rows |
-| 13 | Thank You / Closing | final slide |
-| 14 | **Component Library** | reference of every component |
-| 15 | **Color Palette** | reference |
-| 16 | **Typography** | reference |
-| 17 | **Usage Rules** | do / don't |
+| 09 | Unit Economics (donut) | revenue engine + OPEX donut + yields |
+| 10 | CapEx Architecture | icon-chip cost grid + total pill |
+| 11 | Investment Structure (light) | two pathway cards |
+| 12 | Risk Diagnostics | impact/mitigation quadrant matrix |
+| 13 | Strategic Partners | logo container |
+| 14 | Ecosystem / Advisory Network | hub-and-spoke diagram |
+| 15 | Partner Cards | logo + description rows |
+| 16 | Dark Table Layout | comparison table + side KPIs |
+| 17 | Thank You / Closing | final slide |
+| 18 | **Component Library** | reference of every component |
+| 19 | **Color Palette** | reference |
+| 20 | **Typography** | reference |
+| 21 | **Usage Rules** | do / don't |
 
 Keep the **0.55 in safe margin** on every edge (already used throughout).
 
@@ -102,7 +113,15 @@ text boxes). To reuse one:
 Components included: KPI Card V2, Glow Frame KPI Small, Glow Card Large, Data Table,
 Technical Spec Table, Comparison Cards, Financial Mini Cards, Horizontal Roadmap,
 Vertical Process Timeline, Partner Logo Container, Macro Cards (light + dark),
-Investment Path Cards, Sidebar Light layout.
+Investment Path Cards, Sidebar Light layout — **plus v2.1:** Gradient Wordmark,
+Isometric Data-Center Render, Tech Corner Brackets, Hub-and-Spoke Network, Donut Chart,
+Risk-Matrix Quadrant, Icon-Chip CapEx Grid.
+
+All v2.1 components live in `aion_extra.py`; the originals in `aion_components.py`.
+The donut uses native PowerPoint **PIE** shapes (drag a wedge to re-segment); the
+isometric render and slabs are editable **freeform** vectors (recolor the outline to
+re-theme). The gradient wordmark is real character-level gradient fill — edit the text
+and the gradient follows.
 
 ## 5. Tables & Timelines
 

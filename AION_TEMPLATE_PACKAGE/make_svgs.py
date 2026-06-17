@@ -227,4 +227,50 @@ def glow_ring():
 
 
 glow_ring()
+
+
+# ------------------------------------------------------------------ #
+# 7. Isometric data-center render — exploded stacked slabs (from AION 21 deck)
+# ------------------------------------------------------------------ #
+def iso_datacenter():
+    w, h = 700, 620
+    cx = w / 2
+    sw, sd = 300, 150           # slab half-width / half-depth
+    lift = 130
+    layers = 3
+    edge = [CYAN, PURPLE, CYAN2]
+    fills = ["071C4D", "0B234F", "041B4D"]
+    parts = []
+    for i in range(layers):
+        oy = 420 - i * lift
+        top = [(cx, oy - sd / 2), (cx + sw / 2, oy), (cx, oy + sd / 2), (cx - sw / 2, oy)]
+        pth = " ".join(f"{x:.0f},{y:.0f}" for x, y in top)
+        parts.append(f'<polygon points="{pth}" fill="#{fills[i]}" fill-opacity="0.85" '
+                     f'stroke="{edge[i]}" stroke-width="2.2"/>')
+        for gx in (-0.3, 0, 0.3):
+            for gy in (-0.26, 0, 0.26):
+                rx = cx + gx * sw * 0.7
+                ry = oy + gy * sd * 0.7
+                r = 17
+                rk = f"{rx:.0f},{ry-r*0.5:.0f} {rx+r:.0f},{ry:.0f} {rx:.0f},{ry+r*0.5:.0f} {rx-r:.0f},{ry:.0f}"
+                parts.append(f'<polygon points="{rk}" fill="none" stroke="{edge[i]}" '
+                             f'stroke-width="1" stroke-opacity="0.7"/>')
+        if i < layers - 1:
+            parts.append(f'<line x1="{cx}" y1="{oy}" x2="{cx}" y2="{oy-lift}" '
+                         f'stroke="{edge[i]}" stroke-width="1.4" stroke-opacity="0.55"/>')
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <defs>
+    <filter id="ig" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#ig)">
+    {''.join(parts)}
+  </g>
+</svg>'''
+    write("isometric_datacenter.svg", svg)
+
+
+iso_datacenter()
 print("\nAll assets generated.")

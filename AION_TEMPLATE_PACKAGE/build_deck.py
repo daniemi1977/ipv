@@ -9,6 +9,7 @@ from aion_helpers import (rect, line, oval, text, title, bg_solid, bg_gradient,
                           neon_divider, glow_ring, add_glow, add_soft_shadow,
                           send_to_back, C, SW, SH)
 import aion_components as K
+import aion_extra as X
 
 prs = Presentation()
 prs.slide_width = Inches(SW)
@@ -20,7 +21,12 @@ def newslide():
     return prs.slides.add_slide(BLANK)
 
 
-def footer(slide, num, dark=True):
+_SLIDE_NO = [0]
+
+
+def footer(slide, num=None, dark=True):
+    _SLIDE_NO[0] += 1
+    num = _SLIDE_NO[0]
     col = "B8C5E0" if dark else "5A6B8C"
     text(slide, 0.55, SH - 0.42, 2.5, 0.3,
          [{"t": f"{num:02d}", "size": 9, "color": "00D9FF", "font": "Bebas Neue", "spacing": 1},
@@ -45,10 +51,10 @@ def s01_cover():
     network_polygon(s, 8.6, -0.3, 5.0, 4.0, n=16, seed=5)
     floor_grid(s, 0, 5.2, SW, 2.3)
     wave(s, 0, 5.6, SW, 1.8, layers=5)
+    X.corner_brackets(s, 0.35, 0.3, 12.63, 6.9, size=0.5, color="00D9FF", lw=2.0, alpha=0.7)
     glow_ring(s, 2.3, 2.5, 0.95)
-    text(s, 4.0, 1.9, 8.5, 1.2,
-         [{"t": "AION", "size": 80, "color": "4CCBFF", "font": "Bebas Neue", "spacing": 4}],
-         anchor=MSO_ANCHOR.MIDDLE)
+    X.grad_text(s, 4.0, 1.9, 8.5, 1.2, "AION", size=80, c1="A35BFF", c2="00D9FF",
+                anchor=MSO_ANCHOR.MIDDLE)
     text(s, 4.05, 3.05, 8.5, 0.5,
          [{"t": "DATA CENTERS", "size": 24, "color": "FFFFFF", "font": "Inter",
            "bold": True, "spacing": 6}])
@@ -156,14 +162,14 @@ def s06_case():
     bg_gradient(s, ("03153E", "071C4D"), 70)
     eyebrow(s, "Hyperscaler Case Study")
     section_heading(s, "PROJECT — 300 MW STRATEGIC SITE", y=0.82, size=26)
-    # image area
-    img = rect(s, 0.55, 1.55, 6.0, 2.3, fill="081A48", line="00D9FF", lw=1.0,
+    # isometric data-center render area
+    img = rect(s, 0.55, 1.55, 6.0, 2.4, fill="081A48", line="00D9FF", lw=1.0,
                line_alpha=0.5, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.03)
     add_glow(img, "00D9FF", 10, 0.3)
-    network_polygon(s, 0.8, 1.7, 5.5, 2.0, n=14, seed=2, alpha=0.25)
-    text(s, 0.55, 1.55, 6.0, 2.3,
-         [{"t": "[  AERIAL / RENDER IMAGE PLACEHOLDER  ]", "size": 11, "color": "4CCBFF",
-           "font": "Inter", "spacing": 1.2}], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    X.iso_datacenter(s, 3.45, 3.0, scale=0.55)
+    text(s, 0.75, 1.68, 2.4, 0.3,
+         [{"t": "ISOMETRIC SITE RENDER", "size": 8.5, "color": "4CCBFF",
+           "font": "Inter", "spacing": 1.2}], anchor=MSO_ANCHOR.TOP)
     # tech spec table
     K.tech_spec_table(s, 0.55, 4.1, 3.0, [
         ("Location", "North Rome Area"), ("Lot Size", "387,269 m²"),
@@ -381,10 +387,10 @@ def s13_closing():
     network_polygon(s, 9.0, 4.0, 4.5, 3.5, n=14, seed=11)
     floor_grid(s, 0, 5.2, SW, 2.3)
     wave(s, 0, 5.5, SW, 1.9, layers=6, alpha=0.24)
+    X.corner_brackets(s, 0.35, 0.3, 12.63, 6.9, size=0.5, color="A35BFF", lw=2.0, alpha=0.7)
     glow_ring(s, SW / 2, 2.4, 0.9)
-    text(s, 0, 3.45, SW, 1.0,
-         [{"t": "THANK YOU", "size": 64, "color": "4CCBFF", "font": "Bebas Neue", "spacing": 4}],
-         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    X.grad_text(s, 0, 3.45, SW, 1.0, "THANK YOU", size=64, c1="A35BFF", c2="00D9FF",
+                align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     text(s, 0, 4.5, SW, 0.4,
          [{"t": "Powering Italy's Digital Future — contact placeholder", "size": 12,
            "color": "B8C5E0", "font": "Inter", "spacing": 1}], align=PP_ALIGN.CENTER)
@@ -545,10 +551,120 @@ def s_usage():
     return s
 
 
+# ============================================================ UNIT ECONOMICS (donut)
+def s_unit():
+    s = newslide()
+    bg_gradient(s, ("03153E", "071C4D"), 70)
+    plus_pattern(s, 10.4, 0.2, 2.7, 2.0)
+    eyebrow(s, "Unit Economics")
+    section_heading(s, "200 MW BASELINE OPERATIONS", y=0.85, size=26)
+    # Revenue engine card
+    rcard = rect(s, 0.7, 1.9, 3.6, 4.4, fill="071C4D", line="00D9FF", lw=1.3,
+                 line_alpha=0.7, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.04)
+    add_glow(rcard, "00D9FF", 12, 0.35)
+    text(s, 0.95, 2.15, 3.1, 0.4, [{"t": "REVENUE ENGINE", "size": 11, "color": "FFFFFF",
+                                    "font": "Inter", "bold": True, "spacing": 1}])
+    X.grad_text(s, 0.95, 3.1, 3.1, 1.0, "€1.20B", size=40, c1="00D9FF", c2="A35BFF",
+                anchor=MSO_ANCHOR.MIDDLE)
+    text(s, 0.95, 4.2, 3.1, 0.7, [{"t": "Year 1 Revenue (200 MW base)", "size": 11,
+                                   "color": "B8C5E0", "font": "Inter"}])
+    text(s, 0.95, 5.6, 3.1, 0.4, [{"t": "Base tariff: €500K/MW/month", "size": 9.5,
+                                   "color": "4CCBFF", "font": "Inter"}])
+    # OPEX donut
+    text(s, 4.7, 1.95, 3.6, 0.3, [{"t": "OPEX BREAKDOWN (77% MARGIN)", "size": 10,
+                                   "color": "00D9FF", "font": "Inter", "bold": True, "spacing": 1}])
+    segs = [("Element", 0.21, "00D9FF"), ("OPEX", 0.34, "A35BFF"),
+            ("Operating", 0.15, "18F4D2"), ("Other", 0.30, "C34CFF")]
+    X.donut(s, 6.1, 4.0, 1.25, segs, title="77%")
+    X.donut_legend(s, 4.75, 5.55, segs)
+    # Yield metrics
+    text(s, 8.9, 1.95, 3.8, 0.3, [{"t": "YIELD METRICS", "size": 10, "color": "A35BFF",
+                                   "font": "Inter", "bold": True, "spacing": 1}])
+    yields = [("EBITDA (Yr1)", "23.0%"), ("Net Operating Income", "14.6%"),
+              ("DSCR", "1.41x"), ("Cash Yield (Yr1)", "6.2%")]
+    yy = 2.4
+    for lbl, val in yields:
+        c = rect(s, 8.9, yy, 3.8, 0.78, fill="081A48", line="A35BFF", lw=1.0, line_alpha=0.6,
+                 shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.14)
+        add_glow(c, "A35BFF", 6, 0.25)
+        text(s, 9.15, yy, 2.4, 0.78, [{"t": lbl, "size": 10.5, "color": "FFFFFF",
+                                       "font": "Inter"}], anchor=MSO_ANCHOR.MIDDLE)
+        text(s, 11.3, yy, 1.15, 0.78, [{"t": val, "size": 17, "color": "4CCBFF",
+                                        "font": "Bebas Neue"}], align=PP_ALIGN.RIGHT,
+             anchor=MSO_ANCHOR.MIDDLE)
+        yy += 0.95
+    footer(s)
+    return s
+
+
+# ============================================================ CAPEX ARCHITECTURE (icon grid)
+def s_capex():
+    s = newslide()
+    bg_gradient(s, ("03153E", "071C4D"), 70)
+    network_polygon(s, 9.6, -0.2, 4.0, 3.0, n=12, seed=4)
+    eyebrow(s, "Capital Expenditure Architecture")
+    section_heading(s, "200 MW BASELINE", y=0.85, size=28)
+    pill = rect(s, 4.4, 1.6, 4.5, 0.55, fill="071C4D", line="00D9FF", lw=1.2,
+                shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.5)
+    add_glow(pill, "00D9FF", 8, 0.4)
+    text(s, 4.4, 1.6, 4.5, 0.55, [{"t": "TOTAL CAPEX  ·  €1,307,047,100", "size": 12,
+                                   "color": "FFFFFF", "font": "Inter", "bold": True, "spacing": 1}],
+         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    items = [("▲", "Land & Construction", "€300M", "00D9FF"),
+             ("≈", "Electrical Systems", "€290M", "A35BFF"),
+             ("◇", "Consultancy & Design", "€201.8M", "4CCBFF"),
+             ("△", "Fire & HVAC Systems", "€170M", "18F4D2"),
+             ("○", "Fire Suppression", "€30M", "C34CFF"),
+             ("◆", "Renewables / Trigeneration", "€150M", "00D9FF"),
+             ("■", "IT Rack & Security", "€90M", "A35BFF"),
+             ("?", "Contingency (10%)", "€105.1M", "4CCBFF")]
+    X.icon_chip_grid(s, 0.7, 2.45, 11.9, items, cols=4, ch=1.05, gap=0.2)
+    text(s, 0.7, 5.95, 11.9, 0.4,
+         [{"t": "Metric benchmark = €6.54M/MW (consistent with Tier IV infrastructure standards).",
+           "size": 10, "color": "B8C5E0", "font": "Inter"}], align=PP_ALIGN.CENTER)
+    footer(s)
+    return s
+
+
+# ============================================================ RISK DIAGNOSTICS (matrix)
+def s_risk():
+    s = newslide()
+    bg_gradient(s, ("03153E", "071C4D"), 70)
+    plus_pattern(s, 10.4, 0.2, 2.7, 2.0)
+    eyebrow(s, "Transparent Risk Diagnostics")
+    section_heading(s, "IMPACT vs. MITIGATION", y=0.85, size=28)
+    X.risk_matrix(s, 2.4, 1.9, 9.7, 4.3, [
+        ("Offtaker / Revenue", 0.04, 0.92, "C34CFF"),
+        ("Permitting", 0.40, 0.55, "A35BFF"),
+        ("Construction Cost", 0.62, 0.55, "A35BFF"),
+        ("Golden Power Act", 0.40, 0.30, "4CCBFF"),
+        ("Water / Cooling", 0.62, 0.30, "4CCBFF"),
+        ("Grid Power (STMG)", 0.62, 0.10, "00D9FF"),
+        ("Seismic Class", 0.93, 0.10, "00D9FF"),
+    ], xlabel="Mitigation Status / Residual Risk", ylabel="Impact Factor")
+    footer(s)
+    return s
+
+
+# ============================================================ ECOSYSTEM (hub & spoke)
+def s_ecosystem():
+    s = newslide()
+    bg_gradient(s, ("041B4D", "03153E"), 110)
+    network_polygon(s, 9.2, 4.0, 4.2, 3.4, n=14, seed=6)
+    eyebrow(s, "Execution Engine")
+    section_heading(s, "SPONSORS & CORE ADVISORY NETWORK", y=0.85, size=26)
+    X.hub_spoke(s, SW / 2, 4.25, 2.05, [
+        "OBH Lawyers", "Pexapark", "Lombardini22", "Advisory TNA",
+        "Bruno Del Prete", "STIMP Srl"], hub_label="AION")
+    footer(s)
+    return s
+
+
 # ----------------------------------------------------------- BUILD ALL
 for fn in [s01_cover, s02_divider, s03_kpi, s04_macro, s05_options, s06_case,
-           s07_edge, s08_financial, s09_invest, s10_partners, s11_table,
-           s12_partnercards, s13_closing, s_library, s_palette, s_typography, s_usage]:
+           s07_edge, s08_financial, s_unit, s_capex, s09_invest, s_risk,
+           s10_partners, s_ecosystem, s12_partnercards, s11_table, s13_closing,
+           s_library, s_palette, s_typography, s_usage]:
     fn()
 
 OUT = "AION_Design_System_Template_v2.pptx"

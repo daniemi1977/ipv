@@ -30,8 +30,8 @@ for si, slide in enumerate(prs.slides, 1):
                 continue
         except Exception:
             continue
-        # allow full-bleed backgrounds (negative left, full width)
-        is_bg = (w >= SW * 0.98)
+        # allow full-bleed backgrounds (full width, not absurdly oversized)
+        is_bg = (SW * 0.98 <= w <= SW * 1.10)
         if is_bg:
             continue
         if l < -MARGIN or t < -MARGIN or (l + w) > SW + MARGIN or (t + h) > SH + MARGIN:

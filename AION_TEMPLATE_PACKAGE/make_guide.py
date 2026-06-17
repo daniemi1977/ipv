@@ -115,7 +115,7 @@ c.showPage()
 
 # ---------------- page 3 : components ----------------
 page_bg()
-header("Components", "13 reusable building blocks")
+header("Components", "20 reusable building blocks (incl. AION 21 additions)")
 comps = [
     ("01 KPI Card V2", "Rounded card, navy fill #081A48, neon outline + glow, big value + label."),
     ("02 Glow Frame KPI Small", "Cut-corner card, double neon border, label over value."),
@@ -130,18 +130,25 @@ comps = [
     ("11 Macro Cards", "Light cards + one dark highlight, outline icon chip."),
     ("12 Investment Path Cards", "Tag, heading, 3D placeholder, footer metrics."),
     ("13 Sidebar Light Layout", "18–20% dark sidebar + white content area."),
+    ("14 Gradient Wordmark", "AION title with purple->cyan character gradient fill."),
+    ("15 Isometric DC Render", "Exploded stacked slabs + racks, editable freeform."),
+    ("16 Tech Corner Brackets", "Angular neon frame accents for cover / closing."),
+    ("17 Hub-and-Spoke Network", "Glowing hub + radial advisory bubbles."),
+    ("18 Donut Chart", "Native PIE-wedge donut + legend, OPEX/yield splits."),
+    ("19 Risk-Matrix Quadrant", "Impact vs mitigation grid with positioned chips."),
+    ("20 Icon-Chip CapEx Grid", "Cost cards with neon icon chips + accent values."),
 ]
-y = Hh - 50 * mm
+y = Hh - 48 * mm
 for name, desc in comps:
     c.setFillColor(CARD)
-    c.roundRect(20 * mm, y - 6 * mm, W - 40 * mm, 11 * mm, 2 * mm, fill=1, stroke=0)
+    c.roundRect(20 * mm, y - 5.5 * mm, W - 40 * mm, 9 * mm, 1.6 * mm, fill=1, stroke=0)
     c.setStrokeColor(CYAN); c.setLineWidth(0.5)
-    c.roundRect(20 * mm, y - 6 * mm, W - 40 * mm, 11 * mm, 2 * mm, fill=0, stroke=1)
-    c.setFillColor(CYAN); c.setFont("Helvetica-Bold", 9.5)
-    c.drawString(24 * mm, y - 1 * mm, name)
-    c.setFillColor(MUTED); c.setFont("Helvetica", 8.5)
-    c.drawString(70 * mm, y - 1 * mm, desc)
-    y -= 13.5 * mm
+    c.roundRect(20 * mm, y - 5.5 * mm, W - 40 * mm, 9 * mm, 1.6 * mm, fill=0, stroke=1)
+    c.setFillColor(CYAN); c.setFont("Helvetica-Bold", 9)
+    c.drawString(24 * mm, y - 1.5 * mm, name)
+    c.setFillColor(MUTED); c.setFont("Helvetica", 8)
+    c.drawString(74 * mm, y - 1.5 * mm, desc)
+    y -= 11 * mm
 footer(3)
 c.showPage()
 

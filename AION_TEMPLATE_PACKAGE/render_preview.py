@@ -123,11 +123,37 @@ def render_slide(slide):
         # shapes
         fill, kind = shape_fill_rgb(sp)
         lcol, lw = line_rgb(sp)
-        rounded = "ROUND" in str(sp.auto_shape_type) if hasattr(sp, "auto_shape_type") else False
         try:
             ast = str(sp.auto_shape_type)
         except Exception:
             ast = ""
+        if "PIE" in ast:
+            geom = sp._element.spPr.find(qn("a:prstGeom"))
+            gds = {g.get("name"): int(g.get("fmla").split()[1]) / 60000.0
+                   for g in geom.iter(qn("a:gd"))}
+            a1 = gds.get("adj1", 0); a2 = gds.get("adj2", 90)
+            fc = fill[0] if isinstance(fill, tuple) else fill
+            if fc:
+                d.pieslice(box, a1, a2, fill=hx(fc))
+            continue
+        if str(st) == "FREEFORM (5)" or "Freeform" in str(st):
+            pts = []
+            for mt in sp._element.iter(qn("a:moveTo")):
+                p = mt.find(qn("a:pt")); pts.append((int(p.get("x")), int(p.get("y"))))
+            for lt in sp._element.iter(qn("a:lnTo")):
+                p = lt.find(qn("a:pt")); pts.append((int(p.get("x")), int(p.get("y"))))
+            if len(pts) >= 3:
+                off_x = sp.left; off_y = sp.top
+                poly = [((off_x + px) / 914400.0 * SCALE, (off_y + py) / 914400.0 * SCALE)
+                        for px, py in pts]
+                wpx = max(1, int(lw))
+                if fill:
+                    fc = fill[0] if isinstance(fill, tuple) else fill
+                    d.polygon(poly, fill=hx(fc) if fc else None,
+                              outline=hx(lcol) if lcol else None, width=wpx)
+                elif lcol:
+                    d.polygon(poly, outline=hx(lcol), width=wpx)
+            continue
         if fill:
             if kind == "grad":
                 horiz = False
